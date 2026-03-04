@@ -1,7 +1,6 @@
 #include <stdio.h>
 
 int main() {
-  char a[100];
-  fgets(a, sizeof(a), stdin);
+  printf("zxc\n");
   return 0;
 }
