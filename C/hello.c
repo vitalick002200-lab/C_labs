@@ -1,6 +1,6 @@
 #include <stdio.h>
 
 int main() {
-  printf("zxc\n");
+  printf("zxc2\n");
   return 0;
 }
