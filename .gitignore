@@ -1,0 +1,9 @@
+# Ігноруємо виконувані файли
+*.exe
+*.out
+*.o
+*.obj
+
+# Ігноруємо тимчасові файли Sublime
+*.sublime-workspace
+*.sublime-project
