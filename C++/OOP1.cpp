@@ -122,8 +122,11 @@ public:
   int getday() const { return day; }
 };
 
-CalendarDate operator-(const CalendarDate &date, const CalendarDate &date2) {
-  return CalendarDate(date.getday() - date2.getday());
+bool operator>=(const CalendarDate &date, const CalendarDate &date2) {
+  if (date.getday() >= date2.getday()) {
+    return 1;
+  } else
+    return 0;
 };
 
 int main() {
@@ -172,8 +175,10 @@ int main() {
       date.DateSlash();
       break;
     case '8':
-      date = date - date1;
-      date.DateDash();
+      if (date >= date1) {
+        cout << "Перша дата більша за другу" << endl;
+      } else
+        cout << "Друга дата більша за першу" << endl;
     case '0':
       cout << "Вихід..." << endl;
       break;
