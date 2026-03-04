@@ -1,10 +1,3 @@
-/*                Задача індивідуального завдання №27
-Описати і реалізувати клас – календарна дата з полями у закритій частині:
-день (1-31), місяць (1-12), рік (додатне або від’ємне ціле число). Визначити
-методи: конструктор, деструктор, функції задання окремо дня, місяця і року (з
-перевіркою коректності отриманої дати) отримання значень дня, місяця і року,
-виведення за зразками: “15/01/2026 р.” і “2026-01-15”, збільшення(зменшення)
-значення дати на 1 день.*/
 #include <cstdlib>
 #include <iostream>
 
@@ -129,6 +122,11 @@ bool operator>=(const CalendarDate &date, const CalendarDate &date2) {
     return 0;
 };
 
+void operator-=(CalendarDate &date, int day) {
+  date.DecreaseDay();
+  date.DateDash();
+}
+
 int main() {
   system("chcp 65001 > nul");
   CalendarDate date(30, 3, 2026);
@@ -171,14 +169,14 @@ int main() {
       date.DateSlash();
       break;
     case '7':
-      date.DecreaseDay();
-      date.DateSlash();
+      date -= 1;
       break;
     case '8':
       if (date >= date1) {
         cout << "Перша дата більша за другу" << endl;
       } else
         cout << "Друга дата більша за першу" << endl;
+      break;
     case '0':
       cout << "Вихід..." << endl;
       break;
