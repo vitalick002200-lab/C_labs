@@ -1,4 +1,5 @@
 #include <cstdlib>
+#include <ctime>
 #include <iostream>
 
 using namespace std;
@@ -34,6 +35,8 @@ public:
       return 31;
     }
   }
+
+  int TotalDays() const { return 365 * getyear() + 12 * getmonth() + getday(); }
 
   void InputDay() {
     int max = GetMaxDays();
@@ -113,13 +116,16 @@ public:
   }
 
   int getday() const { return day; }
+  int getmonth() const { return month; }
+  int getyear() const { return year; }
 };
 
 bool operator>=(const CalendarDate &date, const CalendarDate &date2) {
-  if (date.getday() >= date2.getday()) {
-    return 1;
-  } else
-    return 0;
+  int current_years = ((((time(0) / 60) / 60) / 24) / 365);
+  int leap_amount = current_years / 4 + 1;
+  int current_day = current_years - leap_amount;
+
+  return date.TotalDays() - current_day >= date2.TotalDays() - current_day;
 };
 
 void operator-=(CalendarDate &date, int day) {
@@ -132,6 +138,8 @@ int main() {
   CalendarDate date(30, 3, 2026);
   CalendarDate date1(1, 10, 2025);
   CalendarDate date2;
+
+  cout << date.TotalDays() << endl;
   char choice;
 
   do {
