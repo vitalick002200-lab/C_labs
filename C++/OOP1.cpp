@@ -36,8 +36,24 @@ public:
     }
   }
 
-  int TotalDays() const { return 365 * getyear() + 12 * getmonth() + getday(); }
+  int LeapYears() const {
+    int y = year - 1;
+    return (y / 4) - (y / 100) + (y / 400);
+  }
 
+  int TotalDays() const {
+    long days = (year - 1) * 365 + LeapYears();
+
+    CalendarDate copy(1, 1, year);
+
+    for (int m = 1; m < month; m++) {
+      copy.month = m;
+      days += copy.GetMaxDays();
+    }
+
+    days += day;
+    return days;
+  }
   void InputDay() {
     int max = GetMaxDays();
     do {
@@ -120,12 +136,18 @@ public:
   int getyear() const { return year; }
 };
 
-bool operator>=(const CalendarDate &date, const CalendarDate &date2) {
-  int current_years = ((((time(0) / 60) / 60) / 24) / 365);
-  int leap_amount = current_years / 4 + 1;
-  int current_day = current_years - leap_amount;
+bool operator>=(const CalendarDate &date, const CalendarDate &date1) {
+  long today_total =
+      time(0) / 86400 + 719163; // реальним календарем від 0 року до 1 січня
+                                // 1970 року пройшло стільки днів.
+  long dist1 = abs(date.TotalDays() - today_total);
+  long dist2 = abs(date1.TotalDays() - today_total);
+  cout << dist1 << endl;
+  return dist1 >= dist2;
+}
 
-  return date.TotalDays() - current_day >= date2.TotalDays() - current_day;
+bool operator==(const CalendarDate &date, const CalendarDate &date1) {
+  return date.TotalDays() == date1.TotalDays();
 };
 
 void operator-=(CalendarDate &date, int day) {
@@ -135,11 +157,10 @@ void operator-=(CalendarDate &date, int day) {
 
 int main() {
   system("chcp 65001 > nul");
-  CalendarDate date(30, 3, 2026);
-  CalendarDate date1(1, 10, 2025);
-  CalendarDate date2;
-
-  cout << date.TotalDays() << endl;
+  int num = 0;
+  cout << "Скільки ви хочете мати календарів: ";
+  CalendarDate date(5, 3, 2026);
+  CalendarDate date1(12, 1, 2026);
   char choice;
 
   do {
@@ -180,10 +201,14 @@ int main() {
       date -= 1;
       break;
     case '8':
-      if (date >= date1) {
+      if (date == date1) {
+        cout << "Дати є рівними між собою" << endl;
+      } else if (date >= date1) {
         cout << "Перша дата більша за другу" << endl;
-      } else
+      } else {
         cout << "Друга дата більша за першу" << endl;
+      }
+      system("pause > nul");
       break;
     case '0':
       cout << "Вихід..." << endl;
