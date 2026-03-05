@@ -36,10 +36,7 @@ public:
     }
   }
 
-  int LeapYears() const {
-    int y = year - 1;
-    return (y / 4) - (y / 100) + (y / 400);
-  }
+  int LeapYears() const { return (year / 4) - (year / 100) + (year / 400); }
 
   int TotalDays() const {
     long days = (year - 1) * 365 + LeapYears();
@@ -140,9 +137,10 @@ bool operator>=(const CalendarDate &date, const CalendarDate &date1) {
   long today_total =
       time(0) / 86400 + 719163; // реальним календарем від 0 року до 1 січня
                                 // 1970 року пройшло стільки днів.
+
   long dist1 = abs(date.TotalDays() - today_total);
   long dist2 = abs(date1.TotalDays() - today_total);
-  cout << dist1 << endl;
+
   return dist1 >= dist2;
 }
 
@@ -201,12 +199,12 @@ int main() {
       date -= 1;
       break;
     case '8':
-      if (date == date1) {
-        cout << "Дати є рівними між собою" << endl;
-      } else if (date >= date1) {
-        cout << "Перша дата більша за другу" << endl;
+      if (date >= date1) {
+        cout << "Перша дата далі знаходиться від другої" << endl;
+      } else if (!(date >= date1)) {
+        cout << "Друга дата далі знаходиться від першої" << endl;
       } else {
-        cout << "Друга дата більша за першу" << endl;
+        cout << "Дати є рівними між собою" << endl;
       }
       system("pause > nul");
       break;
