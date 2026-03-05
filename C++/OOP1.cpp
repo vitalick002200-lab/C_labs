@@ -19,38 +19,10 @@ public:
 
   ~CalendarDate() {}
 
-  int GetMaxDays() {
-    switch (month) {
-    case 2:
-      if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
-        return 29;
-      else
-        return 28;
-    case 4:
-    case 6:
-    case 9:
-    case 11:
-      return 30;
-    default:
-      return 31;
-    }
-  }
+  int getday() { return day; }
+  int getmonth() { return month; }
+  int getyear() { return year; }
 
-  int LeapYears() const { return (year / 4) - (year / 100) + (year / 400); }
-
-  int TotalDays() const {
-    long days = (year - 1) * 365 + LeapYears();
-
-    CalendarDate copy(1, 1, year);
-
-    for (int m = 1; m < month; m++) {
-      copy.month = m;
-      days += copy.GetMaxDays();
-    }
-
-    days += day;
-    return days;
-  }
   void InputDay() {
     int max = GetMaxDays();
     do {
@@ -113,7 +85,6 @@ public:
     if (month < 10)
       cout << "0";
     cout << month << "/" << year << " р." << endl;
-    system("pause > nul");
   }
 
   void DateDash() {
@@ -124,16 +95,43 @@ public:
     if (day < 10)
       cout << "0";
     cout << day << endl;
-
-    system("pause > nul");
   }
 
-  int getday() const { return day; }
-  int getmonth() const { return month; }
-  int getyear() const { return year; }
+  int GetMaxDays() {
+    switch (month) {
+    case 2:
+      if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+        return 29;
+      else
+        return 28;
+    case 4:
+    case 6:
+    case 9:
+    case 11:
+      return 30;
+    default:
+      return 31;
+    }
+  }
+
+  int LeapYears() { return (year / 4) - (year / 100) + (year / 400); }
+
+  int TotalDays() {
+    long days = (year - 1) * 365 + LeapYears();
+
+    CalendarDate copy(1, 1, year);
+
+    for (int m = 1; m < month; m++) {
+      copy.month = m;
+      days += copy.GetMaxDays();
+    }
+
+    days += day;
+    return days;
+  }
 };
 
-bool operator>=(const CalendarDate &date, const CalendarDate &date1) {
+bool operator>=(CalendarDate &date, CalendarDate &date1) {
   long today_total =
       time(0) / 86400 + 719163; // реальним календарем від 0 року до 1 січня
                                 // 1970 року пройшло стільки днів.
@@ -144,7 +142,7 @@ bool operator>=(const CalendarDate &date, const CalendarDate &date1) {
   return dist1 >= dist2;
 }
 
-bool operator==(const CalendarDate &date, const CalendarDate &date1) {
+bool operator==(CalendarDate &date, CalendarDate &date1) {
   return date.TotalDays() == date1.TotalDays();
 };
 
@@ -153,10 +151,45 @@ void operator-=(CalendarDate &date, int day) {
   date.DateDash();
 }
 
+void sortDates(CalendarDate *arr, int n) {
+  for (int i = 0; i < n - 1; i++) {
+    int max_ind = i;
+    for (int j = i + 1; j < n; j++) {
+      if (arr[j] >= arr[max_ind]) {
+        max_ind = j;
+      }
+    }
+    CalendarDate temp = arr[i];
+    arr[i] = arr[max_ind];
+    arr[max_ind] = temp;
+  }
+}
+
 int main() {
   system("chcp 65001 > nul");
   int num = 0;
+
   cout << "Скільки ви хочете мати календарів: ";
+  cin >> num;
+  CalendarDate *arr = new CalendarDate[num];
+
+  for (int i = 0; i < num; i++) {
+    cout << "Введіть значення для " << i + 1 << " календарної дати" << endl;
+    arr[i].InputDay();
+    arr[i].InputMonth();
+    arr[i].InputYear();
+  }
+
+  sortDates(arr, num);
+
+  cout << "Відсортовані дати:" << endl;
+  for (int i = 0; i < num; i++) {
+    cout << i + 1 << ": ";
+    arr[i].DateSlash();
+  }
+
+  cout << "\nМЕНЮ" << endl;
+
   CalendarDate date(5, 3, 2026);
   CalendarDate date1(12, 1, 2026);
   char choice;
@@ -187,9 +220,11 @@ int main() {
       break;
     case '4':
       date.DateSlash();
+      system("pause > nul");
       break;
     case '5':
       date.DateDash();
+      system("pause > nul");
       break;
     case '6':
       date.IncreaseDay();
@@ -199,12 +234,12 @@ int main() {
       date -= 1;
       break;
     case '8':
-      if (date >= date1) {
-        cout << "Перша дата далі знаходиться від другої" << endl;
-      } else if (!(date >= date1)) {
-        cout << "Друга дата далі знаходиться від першої" << endl;
-      } else {
+      if (date == date1) {
         cout << "Дати є рівними між собою" << endl;
+      } else if (date >= date1) {
+        cout << "Перша дата далі знаходиться від другої" << endl;
+      } else {
+        cout << "Друга дата далі знаходиться від першої" << endl;
       }
       system("pause > nul");
       break;
@@ -216,6 +251,6 @@ int main() {
       break;
     }
   } while (choice != '0');
-
+  delete[] arr;
   return 0;
 }
