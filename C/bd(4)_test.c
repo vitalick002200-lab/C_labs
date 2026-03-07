@@ -7,3 +7,8 @@ int main() {
   test();
   return 0;
 }
+
+void test2() {
+  printf(
+      "just to test if the program will copy text outside the main's body\n");
+}
