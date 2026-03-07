@@ -1,11 +1,9 @@
 #include <stdio.h>
 
-void output();
+void test() { printf("main()\n"); }
 
 int main() {
-  printf("main{}\n");
-  output();
+  printf("main{2}\n");
+  test();
   return 0;
 }
-
-void output() { printf("test 2, using the function\n"); }

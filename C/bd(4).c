@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 void file_ext(char *input, char *output);
@@ -11,23 +10,21 @@ int main(int argc, char *argv[]) {
   FILE *fin = NULL;
   FILE *fout = NULL;
 
-  // Пункт 3: Перевірка аргументів командного рядка
-  if (argc > 1) {
-    strcpy(in_name, argv[1]);
+  if (argc > 1) {             // chcp 65001
+    strcpy(in_name, argv[1]); // & ".\bd(4).exe" "bd(4)_test.c"
   } else {
-    printf("Введіть ім'я вхідного файлу: ");
+    printf("Enter the name of the starting file: ");
     fflush(stdout);
     scanf("%s", in_name);
   }
 
-  // Пункт 5: Формуємо ім'я результату
   file_ext(in_name, out_name);
 
-  if (!open_file(in_name, out_name, &fin, &fout)) {
-    return 1; // Помилка вже виведена всередині функції
+  if (open_file(in_name, out_name, &fin, &fout)) {
+    return 1;
   }
 
-  printf("Файли готові до роботи.\n");
+  printf("Files are ready.\n");
   process_file(fin, fout);
 
   fclose(fin);
@@ -35,7 +32,6 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 
-// 1. Функція для створення імені вихідного файлу (заміна розширення)
 void file_ext(char *input, char *output) {
   strcpy(output, input);
   char *dot = strrchr(output, '.');
@@ -46,66 +42,67 @@ void file_ext(char *input, char *output) {
   }
 }
 
-// 2. Головна функція обробки вмісту
 void process_file(FILE *fin, FILE *fout) {
-  int ch;
-  int balance = 0;
+  int chr;
+  int depth = 0;
   int inside_main = 0;
   int main_step = 0;
 
-  while ((ch = fgetc(fin)) != EOF) {
-    // Детектор слова main
-    if (!inside_main && balance == 0) {
-      if (ch == 'm' && main_step == 0)
+  while ((chr = fgetc(fin)) != EOF) {
+    if (!inside_main) {
+      if (chr == 'm' && main_step == 0)
         main_step = 1;
-      else if (ch == 'a' && main_step == 1)
+      else if (chr == 'a' && main_step == 1)
         main_step = 2;
-      else if (ch == 'i' && main_step == 2)
+      else if (chr == 'i' && main_step == 2)
         main_step = 3;
-      else if (ch == 'n' && main_step == 3)
+      else if (chr == 'n' && main_step == 3)
         main_step = 4;
-      else if (ch != ' ' && ch != '\n' && ch != '\t')
-        main_step = 0;
-    }
 
-    // Пошук початку тіла функції {
-    if (main_step == 4 && ch == '{') {
-      inside_main = 1;
-      balance = 1;
-      main_step = 0;
-      continue; // Не записуємо першу дужку
-    }
-
-    // Логіка вилучення
-    if (inside_main) {
-      if (ch == '{')
-        balance++;
-      else if (ch == '}')
-        balance--;
-
-      if (balance == 0) {
-        inside_main = 0;
+      else if (main_step == 4) {
+        if (chr == '{') {
+          inside_main = 1;
+          depth = 1;
+          main_step = 0;
+          continue;
+        }
       }
+
+      else if (main_step > 0 && main_step < 4) {
+        if (chr == 'm')
+          main_step = 1;
+        else
+          main_step = 0;
+      }
+    }
+
+    if (inside_main) {
+      if (chr == '{')
+        depth++;
+      else if (chr == '}')
+        depth--;
+
+      if (depth == 0)
+        inside_main = 0;
     } else {
-      fputc(ch, fout); // Копіюємо все, що не в main
+      fputc(chr, fout);
     }
   }
 }
 
-// Повертає 1, якщо обидва файли відкриті успішно, і 0, якщо сталася помилка
 int open_file(char *in_name, char *out_name, FILE **fin, FILE **fout) {
   *fin = fopen(in_name, "r");
   if (*fin == NULL) {
-    printf("Помилка: Не вдалося відкрити файл %s\n", in_name);
-    return 0;
+    printf("Couldn't find the necessary file: %s\n", in_name);
+    return 1;
   }
 
   *fout = fopen(out_name, "w");
   if (*fout == NULL) {
-    printf("Помилка: Не вдалося створити файл %s\n", out_name);
-    fclose(*fin); // Закриваємо вже відкритий перший файл
-    return 0;
+    printf("Couldn't find the necessary file: %s\n", out_name);
+    fclose(*fin);
+    return 1;
   }
 
-  return 1; // Все добре
+  return 0;
 }
