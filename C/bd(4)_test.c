@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-void test() { printf("main()\n"); }
+void test() { printf("main(3)\n"); }
 
 int main() {
   printf("main{2}\n");
@@ -10,5 +10,5 @@ int main() {
 
 void test2() {
   printf(
-      "just to test if the program will copy text outside the main's body\n");
+      "just to test if the program will copy the text outside the main's body\n");
 }

@@ -2,8 +2,8 @@
 #include <string.h>
 
 void file_ext(char *input, char *output);
-void process_file(FILE *fin, FILE *fout);
 int open_file(char *in_name, char *out_name, FILE **fin, FILE **fout);
+void process_file(FILE *fin, FILE *fout);
 
 int main(int argc, char *argv[]) {
   char in_name[256], out_name[256];
@@ -40,6 +40,23 @@ void file_ext(char *input, char *output) {
   } else {
     strcat(output, ".cnm");
   }
+}
+
+int open_file(char *in_name, char *out_name, FILE **fin, FILE **fout) {
+  *fin = fopen(in_name, "r");
+  if (*fin == NULL) {
+    printf("Couldn't find the necessary file: %s\n", in_name);
+    return 1;
+  }
+
+  *fout = fopen(out_name, "w");
+  if (*fout == NULL) {
+    printf("Couldn't find the necessary file: %s\n", out_name);
+    fclose(*fin);
+    return 1;
+  }
+
+  return 0;
 }
 
 void process_file(FILE *fin, FILE *fout) {
@@ -88,21 +105,4 @@ void process_file(FILE *fin, FILE *fout) {
       fputc(chr, fout);
     }
   }
-}
-
-int open_file(char *in_name, char *out_name, FILE **fin, FILE **fout) {
-  *fin = fopen(in_name, "r");
-  if (*fin == NULL) {
-    printf("Couldn't find the necessary file: %s\n", in_name);
-    return 1;
-  }
-
-  *fout = fopen(out_name, "w");
-  if (*fout == NULL) {
-    printf("Couldn't find the necessary file: %s\n", out_name);
-    fclose(*fin);
-    return 1;
-  }
-
-  return 0;
 }

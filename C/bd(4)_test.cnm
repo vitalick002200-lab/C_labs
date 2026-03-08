@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-void test() { printf("main()\n"); }
+void test() { printf("main(3)\n"); }
 
 int main() 
 
