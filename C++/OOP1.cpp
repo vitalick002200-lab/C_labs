@@ -1,3 +1,4 @@
+#include <cinttypes>
 #include <cstdlib>
 #include <ctime>
 #include <iostream>
@@ -11,11 +12,16 @@ private:
   signed year;
 
 public:
-  CalendarDate(int d = 1, int m = 1, signed int y = 2026) {
-    day = d;
-    month = m;
-    year = y;
+  CalendarDate(int day = 1, int month = 1,
+               signed int year = 2026) { // конструктор
+    this->day = day;
+    this->month = month;
+    this->year = year;
+    cout << "Викликано конструктор!" << endl;
   }
+
+  CalendarDate(
+      const CalendarDate &); // конструктор копіювання (оголошений поза класом)
 
   ~CalendarDate() {}
 
@@ -23,79 +29,8 @@ public:
   int getmonth() { return month; }
   int getyear() { return year; }
 
-  void InputDay() {
-    int max = GetMaxDays();
-    do {
-      cout << "Введіть день (1-" << max << "): ";
-      cin >> day;
-    } while (day < 1 || day > max);
-  }
-
-  void InputMonth() {
-    do {
-      cout << "Введіть місяць (1-12): ";
-      cin >> month;
-    } while (month < 1 || month > 12);
-    int max = GetMaxDays();
-    if (day > max)
-      day = max;
-  }
-
-  void InputYear() {
-    cout << "Введіть рік: ";
-    cin >> year;
-    int max = GetMaxDays();
-    if (day > max)
-      day = max;
-  }
-
-  void IncreaseDay() {
-    if (day < GetMaxDays()) {
-      day++;
-    } else {
-      day = 1;
-      if (month < 12) {
-        month++;
-      } else {
-        month = 1;
-        year++;
-      }
-    }
-  }
-
-  void DecreaseDay() {
-    if (day > 1) {
-      day--;
-    } else {
-      if (month > 1) {
-        month--;
-      } else {
-        month = 12;
-        year--;
-      }
-      day = GetMaxDays();
-    }
-  }
-
-  void DateSlash() {
-    cout << "Дата: ";
-    if (day < 10)
-      cout << "0";
-    cout << day << "/";
-    if (month < 10)
-      cout << "0";
-    cout << month << "/" << year << " р." << endl;
-  }
-
-  void DateDash() {
-    cout << "Дата: " << year << "-";
-    if (month < 10)
-      cout << "0";
-    cout << month << "-";
-    if (day < 10)
-      cout << "0";
-    cout << day << endl;
-  }
+  friend ostream &operator<<(ostream &out, CalendarDate &d);
+  friend istream &operator>>(istream &in, CalendarDate &d);
 
   int GetMaxDays() {
     switch (month) {
@@ -129,7 +64,74 @@ public:
     days += day;
     return days;
   }
+
+  void IncreaseDay() {
+    if (day < GetMaxDays()) {
+      day++;
+    } else {
+      day = 1;
+      if (month < 12) {
+        month++;
+      } else {
+        month = 1;
+        year++;
+      }
+    }
+  }
+
+  void DecreaseDay() {
+    if (day > 1) {
+      day--;
+    } else {
+      if (month > 1) {
+        month--;
+      } else {
+        month = 12;
+        year--;
+      }
+      day = GetMaxDays();
+    }
+  }
 };
+
+CalendarDate::CalendarDate(const CalendarDate &date) {
+  this->day = date.day;
+  this->month = date.month;
+  this->year = date.year;
+  cout << "Викликано конструктор копіювання!" << endl;
+}
+
+ostream &operator<<(ostream &out, CalendarDate &d) {
+  if (d.day < 10) {
+    out << "0";
+  }
+  out << d.day << "/";
+  if (d.month < 10) {
+    out << "0";
+  }
+  out << d.month << "/" << d.year;
+  return out;
+}
+
+istream &operator>>(istream &in, CalendarDate &d) {
+  cout << "Введіть день, місяць і рік: ";
+  in >> d.day >> d.month >> d.year;
+
+  if (d.day > d.GetMaxDays()) {
+    d.day = d.GetMaxDays();
+  }
+  if (d.day < 1) {
+    d.day = 1;
+  }
+  if (d.month > 12) {
+    d.month = 12;
+  }
+  if (d.month < 1) {
+    d.month = 1;
+  }
+
+  return in;
+}
 
 bool operator>=(CalendarDate &date, CalendarDate &date1) {
   long today_total =
@@ -148,7 +150,8 @@ bool operator==(CalendarDate &date, CalendarDate &date1) {
 
 void operator-=(CalendarDate &date, int day) {
   date.DecreaseDay();
-  date.DateDash();
+  cout << "Поточна дата: " << date << endl;
+  ;
 }
 
 void sortDates(CalendarDate *arr, int n) {
@@ -174,18 +177,16 @@ int main() {
   CalendarDate *arr = new CalendarDate[num];
 
   for (int i = 0; i < num; i++) {
-    cout << "Введіть значення для " << i + 1 << " календарної дати" << endl;
-    arr[i].InputDay();
-    arr[i].InputMonth();
-    arr[i].InputYear();
+    cout << "Введіть значення для " << i + 1 << " календарної дати: " << endl;
+    cin >> arr[i];
   }
 
   sortDates(arr, num);
 
-  cout << "Відсортовані дати:" << endl;
+  cout << "Відсортовані дати" << endl;
   for (int i = 0; i < num; i++) {
     cout << i + 1 << ": ";
-    arr[i].DateSlash();
+    cout << arr[i];
   }
 
   cout << "\nМЕНЮ" << endl;
@@ -219,7 +220,7 @@ int main() {
       date.InputYear();
       break;
     case '4':
-      date.DateSlash();
+      cout << "Дата через '/' : ";
       system("pause > nul");
       break;
     case '5':
@@ -234,12 +235,28 @@ int main() {
       date -= 1;
       break;
     case '8':
-      if (date == date1) {
-        cout << "Дати є рівними між собою" << endl;
-      } else if (date >= date1) {
-        cout << "Перша дата далі знаходиться від другої" << endl;
+      int date_arr1, date_arr2;
+
+      cout << "Введіть номер першої дати для порівняння (1 - " << num << "): ";
+      cin >> date_arr1;
+      cout << "Введіть номер другої дати для порівняння (1 - " << num << "): ";
+      cin >> date_arr2;
+
+      date_arr1--, date_arr2--; // номер дати починається з 1, масив з 0
+
+      if ((date_arr1 >= 0 && date_arr1 < num) &&
+          (date_arr2 >= 0 && date_arr2 < num)) {
+        if (arr[date_arr1] == arr[date_arr2]) {
+          cout << "Дати є рівними між собою" << endl;
+        } else if (arr[date_arr1] >= arr[date_arr2]) {
+          cout << "Дата " << arr[date_arr1] << " далі від сьогодні, ніж "
+               << arr[date_arr2];
+        } else {
+          cout << "Дата " << arr[date_arr2] << " далі від сьогодні, ніж "
+               << arr[date_arr1];
+        }
       } else {
-        cout << "Друга дата далі знаходиться від першої" << endl;
+        cout << "Номер дати був заданий неправильно!" << endl;
       }
       system("pause > nul");
       break;
