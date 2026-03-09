@@ -8,11 +8,10 @@ class CalendarDate {
 private:
   int day;
   int month;
-  signed year;
+  int year;
 
 public:
-  CalendarDate(int day = 1, int month = 1,
-               signed int year = 2026) { // конструктор
+  CalendarDate(int day = 1, int month = 1, int year = 2026) { // конструктор
     this->day = day;
     this->month = month;
     this->year = year;
@@ -22,7 +21,7 @@ public:
   CalendarDate(
       const CalendarDate &); // конструктор копіювання (оголошений поза класом)
 
-  ~CalendarDate() {}
+  ~CalendarDate() { cout << "Викликано деструктор!" << endl; }
 
   int getday() { return day; }
   int getmonth() { return month; }
@@ -138,8 +137,8 @@ istream &operator>>(istream &in, CalendarDate &d) {
 
 bool operator>=(CalendarDate &date, CalendarDate &date1) {
   long today_total =
-      time(0) / 86400 + 719163; // реальним календарем від 0 року до 1 січня
-                                // 1970 року пройшло стільки днів.
+      time(0) / 86400 +
+      719163; //  від 0 року до 1 січня 1970 року пройшло 719163 днів.
 
   long dist1 = abs(date.TotalDays() - today_total);
   long dist2 = abs(date1.TotalDays() - today_total);
@@ -179,8 +178,7 @@ void sortDates(CalendarDate *arr, int n) {
 
 int main() {
   system("chcp 65001 > nul");
-  int num = 0;
-  int date_arr1, date_arr2;
+  int num, date_arr1, date_arr2;
   char choice;
 
   cout << "Скільки ви хочете мати календарів: ";
@@ -197,9 +195,9 @@ int main() {
     cout << "2: Наступний день (+1)" << endl;
     cout << "3: Попередній день (-1)" << endl;
     cout << "4: Показати (/) " << endl;
-    cout << "5: Показати (-) " << endl;
+    cout << "5: Відсортувати дати" << endl;
     cout << "6: Зрівняти два календаря" << endl;
-    cout << "7: Відсортувати дати" << endl;
+    cout << "7: Змінити дати та відсортувати" << endl;
     cout << "0: Вийти" << endl;
     cout << "Ваш вибір: ";
 
@@ -210,7 +208,7 @@ int main() {
       cout << "Введіть номер календаря для зміни дати (1 - " << num << "): ";
       cin >> date_arr1;
 
-      date_arr1--;
+      date_arr1--; // номер дати починається з 1, масив з 0
 
       if (date_arr1 >= 0 && date_arr1 < num) {
         cin >> arr[date_arr1];
@@ -229,7 +227,6 @@ int main() {
 
       if (date_arr1 >= 0 && date_arr1 < num) {
         arr[date_arr1] += 1;
-        cout << arr[date_arr1] << endl;
         system("pause > nul");
       } else {
         cout << "Номер календаря був заданий неправильно" << endl;
@@ -246,7 +243,6 @@ int main() {
 
       if (date_arr1 >= 0 && date_arr1 < num) {
         arr[date_arr1] -= 1;
-        cout << arr[date_arr1] << endl;
       } else {
         cout << "Номер календаря був заданий неправильно" << endl;
       }
@@ -262,22 +258,23 @@ int main() {
       cout << "Дата через '/' : " << arr[date_arr1] << endl;
       date_arr1 = 0;
       break;
-    case '7':
+    case '5':
       sortDates(arr, num);
 
       cout << "Відсортовані дати" << endl;
       for (int i = 0; i < num; i++) {
         cout << i + 1 << ": ";
-        cout << arr[i];
+        cout << arr[i] << endl;
+        ;
       }
       break;
-    case '8':
+    case '6':
       cout << "Введіть номер першої дати для порівняння (1 - " << num << "): ";
       cin >> date_arr1;
       cout << "Введіть номер другої дати для порівняння (1 - " << num << "): ";
       cin >> date_arr2;
 
-      date_arr1--, date_arr2--; // номер дати починається з 1, масив з 0
+      date_arr1--, date_arr2--;
 
       if ((date_arr1 >= 0 && date_arr1 < num) &&
           (date_arr2 >= 0 && date_arr2 < num)) {
@@ -285,18 +282,37 @@ int main() {
           cout << "Дати є рівними між собою" << endl;
         } else if (arr[date_arr1] >= arr[date_arr2]) {
           cout << "Дата " << arr[date_arr1] << " далі від сьогодні, ніж "
-               << arr[date_arr2];
+               << arr[date_arr2] << endl;
+          ;
         } else {
           cout << "Дата " << arr[date_arr2] << " далі від сьогодні, ніж "
-               << arr[date_arr1];
+               << arr[date_arr1] << endl;
+          ;
         }
       } else {
         cout << "Номер дати був заданий неправильно!" << endl;
       }
       date_arr1 = 0;
       date_arr2 = 0;
-      system("pause > nul");
+      system("pause > nul"); // номер дати починається з 1, масив з 0
       break;
+    case '7': {
+      int subtract;
+      cout << "На скільки днів зменшити всі дати? ";
+      cin >> subtract;
+
+      for (int i = 0; i < num; i++) {
+        for (int j = 0; j < subtract; j++) {
+          arr[i].DecreaseDay();
+        }
+      }
+      cout << "Відсортовані дати" << endl;
+      for (int i = 0; i < num; i++) {
+        cout << i + 1 << ": ";
+        cout << arr[i] << endl;
+      }
+      break;
+    }
     case '0':
       cout << "Вихід..." << endl;
       break;
