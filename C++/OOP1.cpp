@@ -23,12 +23,8 @@ public:
 
   ~CalendarDate() { cout << "Викликано деструктор!" << endl; }
 
-  int getday() { return day; }
-  int getmonth() { return month; }
-  int getyear() { return year; }
-
-  friend ostream &operator<<(ostream &out, CalendarDate &d);
-  friend istream &operator>>(istream &in, CalendarDate &d);
+  friend ostream &operator<<(ostream &res, CalendarDate &date);
+  friend istream &operator>>(istream &res, CalendarDate &date);
 
   int GetMaxDays() {
     switch (month) {
@@ -99,40 +95,40 @@ CalendarDate::CalendarDate(const CalendarDate &date) {
   cout << "Викликано конструктор копіювання!" << endl;
 }
 
-ostream &operator<<(ostream &out, CalendarDate &d) {
-  if (d.day < 10) {
-    out << "0";
+ostream &operator<<(ostream &res, CalendarDate &date) {
+  if (date.day < 10) {
+    res << "0";
   }
-  out << d.day << "/";
-  if (d.month < 10) {
-    out << "0";
+  res << date.day << "/";
+  if (date.month < 10) {
+    res << "0";
   }
-  out << d.month << "/" << d.year;
-  return out;
+  res << date.month << "/" << date.year;
+  return res;
 }
 
-istream &operator>>(istream &in, CalendarDate &d) {
+istream &operator>>(istream &res, CalendarDate &date) {
   cout << "Введіть день, місяць і рік: ";
-  in >> d.day >> d.month >> d.year;
+  res >> date.day >> date.month >> date.year;
 
-  if (d.day > d.GetMaxDays()) {
-    d.day = d.GetMaxDays();
+  if (date.day > date.GetMaxDays()) {
+    date.day = date.GetMaxDays();
     cout << "Введено завеликий день, підставляю максимальне" << endl;
   }
-  if (d.day < 1) {
-    d.day = 1;
+  if (date.day < 1) {
+    date.day = 1;
     cout << "Введено замалий день, підставляю мінімальне" << endl;
   }
-  if (d.month > 12) {
-    d.month = 12;
+  if (date.month > 12) {
+    date.month = 12;
     cout << "Введено завеликий місяць, підставляю максимальне" << endl;
   }
-  if (d.month < 1) {
-    d.month = 1;
+  if (date.month < 1) {
+    date.month = 1;
     cout << "Введено замалий місяць, підставляю мінімальне" << endl;
   }
 
-  return in;
+  return res;
 }
 
 bool operator>=(CalendarDate &date, CalendarDate &date1) {
@@ -150,16 +146,10 @@ bool operator==(CalendarDate &date, CalendarDate &date1) {
   return date.TotalDays() == date1.TotalDays();
 };
 
-void operator-=(CalendarDate &date, int day) {
-  date.DecreaseDay();
-  cout << "Поточна дата: " << date << endl;
-  ;
-}
 
 void operator+=(CalendarDate &date, int day) {
   date.IncreaseDay();
   cout << "Поточна дата: " << date << endl;
-  ;
 }
 
 void sortDates(CalendarDate *arr, int n) {
@@ -231,8 +221,8 @@ int main() {
       } else {
         cout << "Номер календаря був заданий неправильно" << endl;
       }
-      date_arr1 = 0;
 
+      date_arr1 = 0;
       break;
     case '3':
       cout << "Введіть номер календаря для декрементації дати на 1 (1 - " << num
@@ -246,8 +236,8 @@ int main() {
       } else {
         cout << "Номер календаря був заданий неправильно" << endl;
       }
-      date_arr1 = 0;
 
+      date_arr1 = 0;
       break;
     case '4':
       cout << "Введіть номер календаря перегляду дати (1 - " << num << "): ";
@@ -256,6 +246,7 @@ int main() {
       date_arr1--;
 
       cout << "Дата через '/' : " << arr[date_arr1] << endl;
+
       date_arr1 = 0;
       break;
     case '5':
@@ -265,7 +256,6 @@ int main() {
       for (int i = 0; i < num; i++) {
         cout << i + 1 << ": ";
         cout << arr[i] << endl;
-        ;
       }
       break;
     case '6':
@@ -283,18 +273,17 @@ int main() {
         } else if (arr[date_arr1] >= arr[date_arr2]) {
           cout << "Дата " << arr[date_arr1] << " далі від сьогодні, ніж "
                << arr[date_arr2] << endl;
-          ;
         } else {
           cout << "Дата " << arr[date_arr2] << " далі від сьогодні, ніж "
                << arr[date_arr1] << endl;
-          ;
         }
       } else {
         cout << "Номер дати був заданий неправильно!" << endl;
       }
+
       date_arr1 = 0;
       date_arr2 = 0;
-      system("pause > nul"); // номер дати починається з 1, масив з 0
+      system("pause > nul");
       break;
     case '7': {
       int subtract;
