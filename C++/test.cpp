@@ -1,6 +1,5 @@
 #include <iostream>
 #include <string>
-#include <windows.h>
 
 using namespace std;
 
@@ -14,7 +13,7 @@ public:
   Student(string name = ("test"), int amount = 3) {
     this->name = name;
     this->amount = amount;
-    double *score = new double[amount];
+    score = new double[amount];
 
     for (int i = 0; amount > i; i++) {
       score[i] = 0;
@@ -26,7 +25,7 @@ public:
   Student(Student &person) {
     name = person.name;
     score = person.score;
-    double *score = new double[amount];
+    score = new double[amount];
 
     for (int i = 0; amount > i; i++) {
       score[i] = person.score[i];
@@ -59,22 +58,27 @@ istream &operator>>(istream &res, Student &person) {
   cout << "Введіть кількість оцінок: ";
   res >> person.amount;
 
+  delete[] person.score;
+
   cout << "Введіть оцінки (" << person.amount << "): ";
-  double *score = new double[person.amount];
+  person.score = new double[person.amount];
+
   for (int i = 0; person.amount > i; i++) {
-    res >> score[i];
+    res >> person.score[i];
   }
 
   return res;
 }
 
 int main() {
-  Student person("name", 3);
-  int amount;
-  cout << person;
-  cin >> person;
-  cout << person;
-  person++;
-  cout << person;
+  while (1) {
+    Student person("name", 3);
+    int amount;
+    cout << person;
+    cin >> person;
+    cout << person;
+    person++;
+    cout << person;
+  }
   return 0;
 }

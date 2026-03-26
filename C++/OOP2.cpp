@@ -146,7 +146,6 @@ bool operator==(CalendarDate &date, CalendarDate &date1) {
   return date.TotalDays() == date1.TotalDays();
 };
 
-
 void operator+=(CalendarDate &date, int day) {
   date.IncreaseDay();
   cout << "Поточна дата: " << date << endl;
