@@ -9,60 +9,61 @@ char int_to_char(int n);
 char *add_15(char *n1, char *n2);
 
 int main() {
-
-  char *codes[40];
-  char buffer[100];
-  int amount;
-  int count = 0;
-
-  for (int i = 0; i < 40; i++)
-    codes[i] = NULL;
-
   while (1) {
-    printf("How many strings do you want to enter: ");
-    if (scanf("%d", &amount) != 1)
-      return 1;
-    if (amount > 40)
-      printf("Amount cannot exceed 40!\n");
-    else if (amount < 2)
-      printf("Amount must be greater than 1!\n");
-    else
-      break;
-  }
 
-  for (int i = 0; i < amount; i++) {
-    printf("Number #%d: ", i + 1);
-    scanf("%s", buffer);
+    char *codes[40];
+    char buffer[100];
+    int amount;
+    int count = 0;
 
-    if (is_valid_15(buffer)) {
-      codes[count] = calloc((strlen(buffer) + 1), sizeof(char));
-      if (codes[count] != NULL) {
-        strcpy(codes[count], buffer);
-        count++;
-      }
-    } else {
-      printf("Invalid number! (skipped)\n");
+    for (int i = 0; i < 40; i++)
+      codes[i] = NULL;
+
+    while (1) {
+      printf("How many strings do you want to enter: ");
+      if (scanf("%d", &amount) != 1)
+        return 1;
+      if (amount > 40)
+        printf("Amount cannot exceed 40!\n");
+      else if (amount < 2)
+        printf("Amount must be greater than 1!\n");
+      else
+        break;
     }
-  }
 
-  if (count > 0) {
-    char *total_sum = calloc(2, sizeof(char));
-    total_sum[0] = '0';
+    for (int i = 0; i < amount; i++) {
+      printf("Number #%d: ", i + 1);
+      scanf("%s", buffer);
+
+      if (is_valid_15(buffer)) {
+        codes[count] = calloc((strlen(buffer) + 1), sizeof(char));
+        if (codes[count] != NULL) {
+          strcpy(codes[count], buffer);
+          count++;
+        }
+      } else {
+        printf("Invalid number! (skipped)\n");
+      }
+    }
+
+    if (count > 0) {
+      char *total_sum = calloc(2, sizeof(char));
+      total_sum[0] = '0';
+
+      for (int i = 0; i < count; i++) {
+        char *temp_sum = add_15(total_sum, codes[i]);
+        free(total_sum);
+        total_sum = temp_sum;
+      }
+
+      printf("\nAddition result: %s\n", total_sum);
+      free(total_sum);
+    }
 
     for (int i = 0; i < count; i++) {
-      char *temp_sum = add_15(total_sum, codes[i]);
-      free(total_sum);
-      total_sum = temp_sum;
+      free(codes[i]);
     }
-
-    printf("\nAddition result: %s\n", total_sum);
-    free(total_sum);
   }
-
-  for (int i = 0; i < count; i++) {
-    free(codes[i]);
-  }
-
   return 0;
 }
 
