@@ -8,7 +8,7 @@ char int_to_char(int n);
 int is_valid_15(char *s);
 char *add_15(char *n1, char *n2);
 
-int main() {
+int main() {  
   char *codes[40];
   char buffer[100];
   int count = 0;

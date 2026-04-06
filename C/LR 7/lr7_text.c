@@ -9,136 +9,63 @@ char int_to_char(int n);
 char *add_15(char *n1, char *n2);
 
 int main() {
-  while (1) {
+  char *codes[40] = {NULL}, buffer[100], *total_sum;
+  int amount, count = 0;
 
-    char *codes[40];
-    char buffer[100];
-    int amount;
-    int count = 0;
-
-    for (int i = 0; i < 40; i++)
-      codes[i] = NULL;
-
-    while (1) {
-      printf("How many strings do you want to enter: ");
-      if (scanf("%d", &amount) != 1)
-        return 1;
-      if (amount > 40)
-        printf("Amount cannot exceed 40!\n");
-      else if (amount < 2)
-        printf("Amount must be greater than 1!\n");
-      else
-        break;
-    }
-
-    for (int i = 0; i < amount; i++) {
-      printf("Number #%d: ", i + 1);
-      scanf("%s", buffer);
-
-      if (is_valid_15(buffer)) {
-        codes[count] = calloc((strlen(buffer) + 1), sizeof(char));
-        if (codes[count] != NULL) {
-          strcpy(codes[count], buffer);
-          count++;
-        }
-      } else {
-        printf("Invalid number! (skipped)\n");
-      }
-    }
-
-    if (count > 0) {
-      char *total_sum = calloc(2, sizeof(char));
-      total_sum[0] = '0';
-
-      for (int i = 0; i < count; i++) {
-        char *temp_sum = add_15(total_sum, codes[i]);
-        free(total_sum);
-        total_sum = temp_sum;
-      }
-
-      printf("\nAddition result: %s\n", total_sum);
-      free(total_sum);
-    }
-
-    for (int i = 0; i < count; i++) {
-      free(codes[i]);
-    }
+  while (printf("How many strings: ") && scanf("%d", &amount)) {
+    if (amount > 1 && amount <= 40)
+      break;
+    printf("Invalid amount (2-40)!\n");
   }
+
+  for (int i = 0; i < amount; i++) {
+    printf("#%d: ", i + 1);
+    scanf("%99s", buffer);
+    if (is_valid_15(buffer)) {
+      codes[count] = calloc(strlen(buffer) + 1, 1);
+      if (codes[count])
+        strcpy(codes[count++], buffer);
+    } else
+      printf("Invalid (skipped)\n");
+  }
+
+  if (count > 0) {
+    total_sum = calloc(2, 1);
+    total_sum[0] = '0';
+    for (int i = 0; i < count; i++) {
+      char *temp = add_15(total_sum, codes[i]);
+      free(total_sum);
+      total_sum = temp;
+    }
+    printf("\nResult: %s\n", total_sum);
+    free(total_sum);
+  }
+
+  for (int i = 0; i < count; i++)
+    free(codes[i]);
   return 0;
 }
 
 int char_to_int(char c) {
-  switch (toupper(c)) {
-  case '0':
-    return 0;
-  case '1':
-    return 1;
-  case '2':
-    return 2;
-  case '3':
-    return 3;
-  case '4':
-    return 4;
-  case '5':
-    return 5;
-  case '6':
-    return 6;
-  case '7':
-    return 7;
-  case '8':
-    return 8;
-  case '9':
-    return 9;
-  case 'A':
-    return 10;
-  case 'B':
-    return 11;
-  case 'C':
-    return 12;
-  case 'D':
-    return 13;
-  case 'E':
-    return 14;
-  default:
-    return -1;
-  }
+  c = toupper(c);
+
+  if (c >= '0' && c <= '9')
+    return c - '0';
+
+  if (c >= 'A' && c <= 'E')
+    return c - 'A' + 10;
+
+  return -1;
 }
 
 char int_to_char(int n) {
-  switch (n) {
-  case 0:
-    return '0';
-  case 1:
-    return '1';
-  case 2:
-    return '2';
-  case 3:
-    return '3';
-  case 4:
-    return '4';
-  case 5:
-    return '5';
-  case 6:
-    return '6';
-  case 7:
-    return '7';
-  case 8:
-    return '8';
-  case 9:
-    return '9';
-  case 10:
-    return 'A';
-  case 11:
-    return 'B';
-  case 12:
-    return 'C';
-  case 13:
-    return 'D';
-  case 14:
-    return 'E';
-  default:
-    return '?';
-  }
+  if (n >= 0 && n <= 9)
+    return n + '0';
+
+  if (n >= 10 && n <= 14)
+    return (n - 10) + 'A';
+
+  return '?';
 }
 
 int is_valid_15(char *s) {
