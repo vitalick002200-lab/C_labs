@@ -1,11 +1,9 @@
 #include <stdio.h>
 #include <string.h>
 
-#define COUNTRIES_NUM 45
-
 void bubble_sort(char list[][30], int num);
 
-static char countries[COUNTRIES_NUM][30] = {
+static char countries[][30] = {
     "Slovenia",   "Netherlands",     "Romania",        "Ukraine",
     "Belgium",    "San Marino",      "Portugal",       "Greece",
     "Belarus",    "Switzerland",     "United Kingdom", "Czech Republic",
@@ -20,9 +18,10 @@ static char countries[COUNTRIES_NUM][30] = {
     "Sweden"};
 
 int main() {
-  bubble_sort(countries, COUNTRIES_NUM);
+  int n = sizeof(countries) / sizeof(countries[0]);
+  bubble_sort(countries, n);
   printf("Sorted countries\n");
-  for (int i = 0; i < COUNTRIES_NUM; i++) {
+  for (int i = 0; i < n; i++) {
     printf("Country #%d: %s\n", i + 1, countries[i]);
   }
   return 0;
@@ -56,7 +55,7 @@ void bubble_sort(char list[][30], int num) {
          appropriations, comparisons, increments, other);
 }
 
-/*char countries[COUNTRIES_NUM][30] = { best case
+/*char countries[n][30] = { best case
     "Albania", "Andorra", "Austria", "Belarus", "Belgium",
     "Bosnia and Herzegovina", "Bulgaria", "Croatia", "Cyprus", "Czech Republic",
     "Denmark", "Estonia", "Finland", "France", "Germany",
@@ -68,7 +67,7 @@ void bubble_sort(char list[][30], int num) {
     "Sweden", "Switzerland", "Ukraine", "United Kingdom", "Vatican City"
 };*/
 
-/*char countries[COUNTRIES_NUM][30] = { worst case
+/*char countries[n][30] = { worst case
     "Vatican City", "United Kingdom", "Ukraine", "Switzerland", "Sweden",
     "Spain", "Slovenia", "Slovakia", "Serbia", "San Marino",
     "Romania", "Portugal", "Poland", "Norway", "North Macedonia",
@@ -80,7 +79,7 @@ void bubble_sort(char list[][30], int num) {
     "Andorra", "Albania", "Slovakia", "Slovenia", "Spain"
 };*/
 
-/*char countries[COUNTRIES_NUM][30] = { avg case
+/*char countries[n][30] = { avg case
     "France", "Germany", "Italy", "Spain", "Ukraine",
     "Poland", "Romania", "Netherlands", "Belgium", "Greece",
     "Czech Republic", "Portugal", "Sweden", "Hungary", "Austria",
