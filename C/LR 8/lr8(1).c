@@ -19,7 +19,9 @@ static char countries[][30] = {
 
 int main() {
   int n = sizeof(countries) / sizeof(countries[0]);
+
   bubble_sort(countries, n);
+
   printf("Sorted countries\n");
   for (int i = 0; i < n; i++) {
     printf("Country #%d: %s\n", i + 1, countries[i]);
@@ -69,14 +71,14 @@ void bubble_sort(char list[][30], int num) {
 
 /*char countries[n][30] = { worst case
     "Vatican City", "United Kingdom", "Ukraine", "Switzerland", "Sweden",
-    "Spain", "Slovenia", "Slovakia", "Serbia", "San Marino",
+    "Spain", "Slovenia","Slovenia", "Spain""Slovakia", "Serbia", "San Marino",
     "Romania", "Portugal", "Poland", "Norway", "North Macedonia",
     "Netherlands", "Montenegro", "Monaco", "Moldova", "Malta",
     "Luxembourg", "Lithuania", "Liechtenstein", "Latvia", "Kosovo",
     "Italy", "Ireland", "Iceland", "Hungary", "Greece",
     "Germany", "France", "Czech Republic", "Cyprus", "Croatia",
     "Bulgaria", "Bosnia and Herzegovina", "Belgium", "Belarus", "Austria",
-    "Andorra", "Albania", "Slovakia", "Slovenia", "Spain"
+    "Andorra", "Albania",
 };*/
 
 /*char countries[n][30] = { avg case

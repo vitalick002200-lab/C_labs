@@ -46,6 +46,7 @@ int shell_gaps(int num, int gaps[]) {
   }
   return i;
 }
+
 void shell_sort(double arr[], int num, int gaps[], int count_gaps) {
   int appropriations = 0;
   int comparisons = 0;
