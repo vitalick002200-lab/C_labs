@@ -59,20 +59,29 @@ int shell_gaps3(int num, int gaps[]) {
 }
 
 int shell_gaps6(int num, int gaps[]) {
-  int h = 1;
   int temp_gaps[50];
   int count = 0;
-  while (h < num) {
+  int p = 1;
+
+  while (1) {
+    // Формула Кнута: (3^p - 1) / 2
+    int h = (pow(3, p) - 1) / 2;
+
+    if (h >= num)
+      break;
+
     temp_gaps[count++] = h;
-    h = h * 3 + 1;
+    p++;
   }
+
+  // Записуємо у зворотному порядку (від найбільшого до найменшого)
   int i = 0;
   for (int j = count - 1; j >= 0; j--) {
     gaps[i++] = temp_gaps[j];
   }
+
   return i;
 }
-
 int is_sorted(double *data, int n) {
   for (int i = 0; i < n - 1; i++) {
     if (data[i] > data[i + 1])

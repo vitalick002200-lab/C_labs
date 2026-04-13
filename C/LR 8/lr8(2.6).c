@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -31,19 +32,27 @@ double random_double(double min, double max) {
 }
 
 int shell_gaps(int num, int gaps[]) {
-  int h = 1;
-  int i = 0;
   int temp_gaps[50];
   int count = 0;
+  int p = 1;
 
-  while (h < num) {
+  while (1) {
+    // Формула Кнута: (3^p - 1) / 2
+    int h = (pow(3, p) - 1) / 2;
+
+    if (h >= num)
+      break;
+
     temp_gaps[count++] = h;
-    h = h * 3 + 1;
+    p++;
   }
 
+  // Записуємо у зворотному порядку (від найбільшого до найменшого)
+  int i = 0;
   for (int j = count - 1; j >= 0; j--) {
     gaps[i++] = temp_gaps[j];
   }
+
   return i;
 }
 

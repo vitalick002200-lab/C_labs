@@ -33,17 +33,12 @@ double random_double(double min, double max) {
 int shell_gaps(int num, int gaps[]) {
   int count = 0;
 
-  // Перебираємо всі 2^c < num
   for (long long p2 = 1; p2 < num; p2 *= 2) {
-    // Для кожного 2^c перебираємо 3^d, поки їх добуток < num
     for (long long p23 = p2; p23 < num; p23 *= 3) {
       gaps[count++] = (int)p23;
     }
   }
 
-  // Тепер масив gaps треба відсортувати за спаданням!
-  // Можна використати твою ж функцію bubble_sort (тільки для int)
-  // або просто простенький цикл, бо кроків буде небагато.
   for (int i = 0; i < count - 1; i++) {
     for (int j = 0; j < count - i - 1; j++) {
       if (gaps[j] < gaps[j + 1]) {

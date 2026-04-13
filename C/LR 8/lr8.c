@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -59,44 +60,6 @@ int main() {
   return 0;
 }
 
-void bubble_sort(double arr[], int n) {
-  long long appropriations = 0;
-  long long comparisons = 0;
-  long long increments = 0;
-  long long other = 0;
-  double temp;
-
-  clock_t start = clock();
-
-  for (int i = 0; i < n - 1; i++) {
-    for (int j = 0; j < n - i - 1; j++) {
-      comparisons++;
-      if (arr[j] > arr[j + 1]) {
-        temp = arr[j];
-        arr[j] = arr[j + 1];
-        arr[j + 1] = temp;
-        appropriations += 3;
-      }
-    }
-  }
-  appropriations += 2;
-
-  clock_t end = clock();
-  double time_spent = (double)(end - start) / CLOCKS_PER_SEC;
-
-  printf("    Time: %.4fs | Comp: %10lld | Appr: %10lld | Sorted: %s\n",
-         time_spent, comparisons, appropriations,
-         is_sorted(arr, n) ? "OK" : "FAIL");
-}
-
-int shell_gaps1(int num, int gaps[]) {
-  int i = 0;
-  for (int d = num / 2; d > 0; d /= 2) {
-    gaps[i++] = d;
-  }
-  return i;
-}
-
 int shell_gaps3(int num, int gaps[]) {
   int count = 0;
   for (long long p2 = 1; p2 < num; p2 *= 2) {
@@ -118,17 +81,27 @@ int shell_gaps3(int num, int gaps[]) {
 }
 
 int shell_gaps6(int num, int gaps[]) {
-  int h = 1;
   int temp_gaps[50];
   int count = 0;
-  while (h < num) {
+  int p = 1;
+
+  while (1) {
+    // Формула Кнута: (3^p - 1) / 2
+    int h = (pow(3, p) - 1) / 2;
+
+    if (h >= num)
+      break;
+
     temp_gaps[count++] = h;
-    h = h * 3 + 1;
+    p++;
   }
+
+  // Записуємо у зворотному порядку (від найбільшого до найменшого)
   int i = 0;
   for (int j = count - 1; j >= 0; j--) {
     gaps[i++] = temp_gaps[j];
   }
+
   return i;
 }
 
@@ -168,8 +141,47 @@ void shell_sort(double arr[], int n, int gaps[], int gap_count) {
 
   printf("Time: %5.4fs | Comp: %10lld | Appr: %10lld | Sorted: %s\n",
          time_spent, comparisons, appropriations,
-         is_sorted(arr, n) ? "OK" : "FAIL");
+         is_sorted(arr, n) ? "Yes" : "No");
 }
+
+void bubble_sort(double arr[], int n) {
+  long long appropriations = 0;
+  long long comparisons = 0;
+  long long increments = 0;
+  long long other = 0;
+  double temp;
+
+  clock_t start = clock();
+
+  for (int i = 0; i < n - 1; i++) {
+    for (int j = 0; j < n - i - 1; j++) {
+      comparisons++;
+      if (arr[j] > arr[j + 1]) {
+        temp = arr[j];
+        arr[j] = arr[j + 1];
+        arr[j + 1] = temp;
+        appropriations += 3;
+      }
+    }
+  }
+  appropriations += 2;
+
+  clock_t end = clock();
+  double time_spent = (double)(end - start) / CLOCKS_PER_SEC;
+
+  printf("    Time: %.4fs | Comp: %10lld | Appr: %10lld | Sorted: %s\n",
+         time_spent, comparisons, appropriations,
+         is_sorted(arr, n) ? "Yes" : "No");
+}
+
+int shell_gaps1(int num, int gaps[]) {
+  int i = 0;
+  for (int d = num / 2; d > 0; d /= 2) {
+    gaps[i++] = d;
+  }
+  return i;
+}
+
 void create_binary_file(char *filename, int size) {
   FILE *f = fopen(filename, "wb");
   if (!f)
