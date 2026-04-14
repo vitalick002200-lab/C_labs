@@ -1,3 +1,10 @@
+/*
+спадкування
+сортування+-
+перевантаження
+динамічний масив обєктів
+взагалом як у 3 лабі
+*/
 #include <iostream>
 #include <string>
 
@@ -17,7 +24,6 @@ public:
   }
 
   string get_title() { return title; }
-
   int get_pages() { return pages; }
 
   friend istream &operator>>(istream &res, PrintedProducts &product);
@@ -51,10 +57,10 @@ public:
 istream &operator>>(istream &res, PrintedProducts &product) {
 
   cout << "Введіть назву: ";
-  cin >> product.title;
+  res >> product.title;
 
   cout << "Введіть кількість сторінок: ";
-  cin >> product.pages;
+  res >> product.pages;
   return res;
 }
 

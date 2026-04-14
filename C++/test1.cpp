@@ -99,7 +99,6 @@ public:
     this->amount = amount;
   }
 
-  // Геттери для читання
   string get_name() { return name; }
   int get_amount() { return amount; }
 

@@ -3,82 +3,63 @@
 
 using namespace std;
 
-class Student {
+class Father {
 private:
   string name;
-  double *score;
-  int amount;
+  int age;
+  int money;
 
 public:
-  Student(string name = ("test"), int amount = 3) {
+  Father(string name = "test", int age = 1, int money = 1) {
     this->name = name;
-    this->amount = amount;
-    score = new double[amount];
-
-    for (int i = 0; amount > i; i++) {
-      score[i] = 0;
-    }
+    this->age = age;
+    this->money = money;
   }
 
-  ~Student() { delete[] score; }
+  string get_name() { return name; }
 
-  Student(Student &person) {
-    name = person.name;
-    score = person.score;
-    score = new double[amount];
+  int get_age() { return age; }
 
-    for (int i = 0; amount > i; i++) {
-      score[i] = person.score[i];
-    }
-  }
+  int get_money() { return money; }
 
-  friend istream &operator>>(istream &res, Student &person);
-  friend ostream &operator<<(ostream &res, Student &person);
-  friend void operator++(Student &person, int);
+  void set_name(string temp_name) { name = temp_name; }
+
+  void set_age(int temp_age) { age = temp_age; }
+
+  void set_money(int temp_money) { money = temp_money; }
 };
 
-void operator++(Student &person, int) {
-  for (int i = 0; person.amount > i; i++) {
-    person.score[i]++;
-  }
-}
+class Son : public Father {
+private:
+  int friends;
+  int youth;
 
-ostream &operator<<(ostream &res, Student &person) {
-  res << person.name << "\n" << person.amount << endl;
-  for (int i = 0; person.amount > i; i++) {
-    res << person.score[i] << "\n";
-  }
-  return res;
-}
-
-istream &operator>>(istream &res, Student &person) {
-  cout << "Введіть ім'я: ";
-  res >> person.name;
-
-  cout << "Введіть кількість оцінок: ";
-  res >> person.amount;
-
-  delete[] person.score;
-
-  cout << "Введіть оцінки (" << person.amount << "): ";
-  person.score = new double[person.amount];
-
-  for (int i = 0; person.amount > i; i++) {
-    res >> person.score[i];
+public:
+  Son(string name = "test", int age = 1, int money = 1, int friends = 1,
+      int youth = 1)
+      : Father(name, age, money) {
+    this->friends = friends;
+    this->youth = youth;
   }
 
+  int get_friends() { return friends; }
+
+  int get_youth() { return youth; }
+
+  void set_friends(int temp_friends) { friends = temp_friends; }
+
+  void set_youth(int temp_youth) { youth = temp_youth; }
+};
+
+ostream &operator<<(ostream &res, Son &yonger) {
+  res << "info about son: " << yonger.get_name() << " ";
   return res;
 }
 
 int main() {
-  while (1) {
-    Student person("name", 3);
-    int amount;
-    cout << person;
-    cin >> person;
-    cout << person;
-    person++;
-    cout << person;
-  }
-  return 0;
+  int num;
+  cin >> num;
+  Son *arr = new Son[num];
+  arr[0].set_name("pimpy son opp");
+  cout << "name: " << arr[0].get_name() << endl;
 }
