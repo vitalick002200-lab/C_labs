@@ -5,82 +5,85 @@
 
 using namespace std;
 
-class PrintedProducts {
+class Hero {
 private:
-  string title;
-  int pages;
+  string name;
+  int health;
 
 public:
-  PrintedProducts(string title = "N/A", int pages = 0)
-      : title(title), pages(pages) {}
+  Hero(string name = "N/A", int health = 1) : name(name), health(health) {}
 
-  virtual ~PrintedProducts() {}
+  virtual ~Hero() {}
 
-  string get_title() { return title; }
+  string getName() { return name; }
 
-  int get_pages() { return pages; }
+  int getHealth() { return health; }
 
-  virtual void info() {
-    cout << "Назва: " << title << "| Сторінок: " << pages << endl;
-  }
-
-  virtual double get_pages_size() = 0;
+  virtual void useAbility() = 0;
+  
+  virtual void info() = 0;
 };
 
-class Book : public PrintedProducts {
-private:
-  string author;
-  double page_size;
-  int copies;
-
+class Warrior : public Hero {
 public:
-  Book(string title = "N/A", int pages = 0, string author = "N/A",
-       double page_size = 0, int copies = 0)
-      : PrintedProducts(title, pages), author(author), page_size(page_size),
-        copies(copies) {}
+  Warrior(string name = "N/A", int health = 1) : Hero(name, health) {}
 
-  double get_pages_size() { return page_size; }
+  void useAbility() override { cout << getName() << " розмахує мечем!\n"; }
 
-  void info() {
-    PrintedProducts::info();
-    cout << " | Автор: " << author << " | Розмір: " << page_size
-         << " | Тираж: " << copies << " (КНИГА)" << endl;
+  void info() override {
+    cout << "Ім'я: " << getName() << " | Здоров'я: " << getHealth()
+         << " | Клас Воїн" << endl;
   }
 };
 
-class Magazine : public PrintedProducts {
-private:
-  double page_size;
-  int copies;
-  int frequency;
-
+class Mage : public Hero {
 public:
-  Magazine(string title = "N/A", int pages = 0, double page_size = 0,
-           int copies = 0, int frequency = 0)
-      : PrintedProducts(title, pages), page_size(page_size), copies(copies),
-        frequency(frequency) {}
+  Mage(string name = "N/A", int health = 1) : Hero(name, health) {}
 
-  double get_pages_size() { return page_size; }
+  void useAbility() { cout << getName() << " чаклує грім!" << endl; }
 
   void info() {
-    PrintedProducts::info();
-    cout << " | Розмір: " << page_size << " | Тираж: " << copies
-         << " | Частота: " << frequency << " р/рік (ЖУРНАЛ)" << endl;
+    cout << "Ім'я: " << getName() << " | Здоров'я: " << getHealth()
+         << " | Клас Маг" << endl;
   }
 };
 
 int main() {
-  vector<PrintedProducts *> strogae;
-  string choice;
+  vector<Hero *> hero_list;
 
-  while (1) {
-    cout << "1: Додати книгу\n2: Додати журнал\n3: Показати все\n0: Вихід\nВаш "
-            "вибір: ";
-    cin >> choice;
+  hero_list.push_back(new Warrior("Lapp", 70));
+  hero_list.push_back(new Mage("Cornyx", 30));
 
-    if (choice == "0") {
-      cout << "Вихід..." << endl;
-      break;
-    }
+  map<string, Hero *> hero_map;
+  for (auto member : hero_list) {
+    hero_map[member->getName()] = member;
   }
+
+  cout << "Вивід персонажей" << endl;
+
+  for (auto member : hero_list) {
+    member->info();
+  }
+
+  cout << "Вивід здібностей" << endl;
+
+  for (auto member : hero_list) {
+    member->useAbility();
+  }
+
+  string search_name = "Ashen One";
+  cout << "Пошук героя під ім'ям " << search_name << endl;
+
+  auto it = hero_map.find(search_name);
+  if (it != hero_map.end()) {
+    cout << "Знайдено ";
+    it->second->info();
+  } else {
+    cout << "Не знайдено" << endl;
+  }
+
+  for (auto member : hero_list)
+    delete member;
+
+  return 0;
 }
