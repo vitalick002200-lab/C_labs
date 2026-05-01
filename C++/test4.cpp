@@ -71,16 +71,16 @@ int main() {
     hero_map[member->getName()] = member;
   }
 
-  cout << "Перелік інформації через мапу" << endl;
-  for (auto [name, hero_ptr] : hero_map) {
-    hero_ptr->getInfo();
+  cout << "Вивід інформації через мапу:" << endl;
+  for (std::map<string, Hero *>::iterator iterator_map = hero_map.begin();
+       iterator_map != hero_map.end(); iterator_map++) {
+    iterator_map->second->getInfo();
   }
 
+  cout << "Введіть ім'я героя для пошуку: ";
   string search_name;
-  cout << "\nВведіть ім'я героя для пошуку: ";
   cin >> search_name;
 
-  auto it = hero_map.find(search_name);
   if (hero_map.find(search_name) != hero_map.end()) {
     cout << "Знайдено " << search_name << endl;
   } else {

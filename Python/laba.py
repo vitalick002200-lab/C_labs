@@ -1,35 +1,53 @@
 class Product:
-	def __init__(self, name, prices, quantity):
+    def __init__(self, name, prices, quantity):
+        # Валідація даних
+        if quantity < 0:
+            raise ValueError("Кількість не може бути від'ємною!")
+        if not name:
+            raise ValueError("Назва повинна існувати!")
+        if any(x < 0 for x in prices):
+            raise ValueError("Ціни мають бути додатніми!")
 
-		if quantity < 0:
-			print("Значення не можуть бути від'ємними!")
+        self.name = name
+        self.prices = prices  # Очікуємо список, наприклад [10, 12, 15]
+        self.quantity = quantity
+        
+    def total_value(self):
+        # Оскільки цін декілька, рахуємо від середньої або мінімальної. 
+        # Візьмемо мінімальну для розрахунку вартості залишків:
+        return sum(self.prices) * self.quantity
 
-		elif len(name) <= 0:
-			print("Назва повинна існувати!") 		
+    def __lt__(self, other):
+        return self.total_value() < other.total_value()
 
-		elif any(x < 0 for x in prices):
-			print("Ціни мають бути додатніми!")
+    def get_min_price(self):
+        return min(self.prices)
 
-		self.name = name
-		self.prices = prices
-		self.quantity = quantity
-		
-	def total_value(self):
-		return self.prices * self.quantity
+    def __str__(self):
+        return f"Продукт: {self.name} | Мін. ціна: {self.get_min_price()} | Кількість: {self.quantity}"
 
-	def __lt__(self, other):
-		return self.total_value() < other.total_value()
+product_list = []
 
-	def get_min_price(self):
-		return min(self.prices)
+try:
+    count = int(input("Введіть кількість видів продуктів: "))
 
-product_list = [Product("product1",[99999999999], 30), Product("product2", [500, 3], 200)]
+    for _ in range(count):
+        name = input("\nВведіть назву продукту: ")
+        
+        # Перетворюємо рядок "10 20 30" у список чисел [10, 20, 30]
+        prices_input = input("Введіть ціни через пробіл: ")
+        prices = [int(p) for p in prices_input.split()]
+        
+        quantity = int(input("Введіть кількість: "))
 
-if product_list[0] < product_list[1]:
-	print(f"{product_list[0].name} є меншим за {product_list[1].name}")
-else:
-	print(f"перший продукт дорожчий")
+        # Створюємо об'єкт і додаємо в список
+        item = Product(name, prices, quantity)
+        product_list.append(item)
 
-product_list.sort()
-for product in product_list:
-	print(f"назва - {product.name}, ціни - {product.get_min_price()}, кількість - {product.quantity}")
+    # Вивід результатів
+    print("\n--- Список продуктів ---")
+    for prod in sorted(product_list): # Сортування за total_value завдяки __lt__
+        print(prod)
+
+except ValueError as e:
+    print(f"Помилка: {e}")

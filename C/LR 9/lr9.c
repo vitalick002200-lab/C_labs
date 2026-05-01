@@ -198,7 +198,6 @@ void PrintCircular() {
 
   DLEL *temp = circular_list;
   int i = 1;
-
   printf("\nВідсортований двозв'язний (з меншого в більший):\n");
   do {
     printf("#%d: %s (В десятковій - %ld)\n", i, temp->base_20,
