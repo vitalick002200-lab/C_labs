@@ -29,9 +29,9 @@ void FreeAll();
 long char_to_int20(char c[]);
 void FilterList();
 void MoveAndSort();
-void PrintCircular();
+void PrintLooped();
 
-DLEL *circular_list = NULL;
+DLEL *looped_list = NULL;
 LEL *list = NULL;
 static int num = 1;
 
@@ -40,7 +40,7 @@ int main() {
   FilterList();
   PrintList();
   MoveAndSort();
-  PrintCircular();
+  PrintLooped();
   FreeAll();
   return 0;
 }
@@ -151,30 +151,24 @@ void MoveAndSort() {
   while (current != NULL) {
     long val = char_to_int20(current->inform.base_20);
 
-    // Створюємо новий вузол для двозв'язного списку
     DLEL *new_node = malloc(sizeof(DLEL));
     new_node->decimal_val = val;
     strcpy(new_node->base_20, current->inform.base_20);
 
-    if (circular_list == NULL) {
-      // Перший елемент у кільці
-      circular_list = new_node;
+    if (looped_list == NULL) {
+      looped_list = new_node;
       new_node->next = new_node;
       new_node->prev = new_node;
     } else {
-      DLEL *temp = circular_list;
-      // Шукаємо місце: якщо значення менше за голову, воно стане новою
-      // головою або якщо ми пройшли коло і знайшли більше значення
-      if (val < circular_list->decimal_val) {
-        // Вставка перед головою
-        new_node->next = circular_list;
-        new_node->prev = circular_list->prev;
-        circular_list->prev->next = new_node;
-        circular_list->prev = new_node;
-        circular_list = new_node; // Оновлюємо вказівник на початок
+      DLEL *temp = looped_list;
+      if (val < looped_list->decimal_val) {
+        new_node->next = looped_list;
+        new_node->prev = looped_list->prev;
+        looped_list->prev->next = new_node;
+        looped_list->prev = new_node;
+        looped_list = new_node;
       } else {
-        // Пошук місця всередині або в кінці
-        while (temp->next != circular_list && temp->next->decimal_val < val) {
+        while (temp->next != looped_list && temp->next->decimal_val < val) {
           temp = temp->next;
         }
         new_node->next = temp->next;
@@ -184,7 +178,6 @@ void MoveAndSort() {
       }
     }
 
-    // Очищуємо вузол старого списку (черги)
     LEL *toFree = current;
     current = current->next;
     free(toFree);
@@ -192,11 +185,11 @@ void MoveAndSort() {
   list = NULL;
 }
 
-void PrintCircular() {
-  if (circular_list == NULL)
+void PrintLooped() {
+  if (looped_list == NULL)
     return;
 
-  DLEL *temp = circular_list;
+  DLEL *temp = looped_list;
   int i = 1;
   printf("\nВідсортований двозв'язний (з меншого в більший):\n");
   do {
@@ -204,27 +197,27 @@ void PrintCircular() {
            temp->decimal_val);
     temp = temp->next;
     i++;
-  } while (temp != circular_list);
+  } while (temp != looped_list);
 
   printf("\nВідсортований двозв'язний (з більшого в менший):\n");
-  temp = circular_list->prev;
+  temp = looped_list->prev;
   do {
     printf("#%d: %s (В десятковій - %ld)\n", i, temp->base_20,
            temp->decimal_val);
     temp = temp->prev;
     i++;
-  } while (temp != circular_list->prev);
+  } while (temp != looped_list->prev);
   printf("\n");
 }
 
 void FreeAll() {
-  if (circular_list == NULL)
+  if (looped_list == NULL)
     return;
-  DLEL *current = circular_list;
+  DLEL *current = looped_list;
   do {
     DLEL *temp = current;
     current = current->next;
     free(temp);
-  } while (current != circular_list);
-  circular_list = NULL;
+  } while (current != looped_list);
+  looped_list = NULL;
 }
