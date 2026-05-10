@@ -22,30 +22,30 @@ typedef struct DLEL {
   struct DLEL *prev;
 } DLEL;
 
-void FormList();
-LEL *AddElem(LEL *last);
-void PrintList();
-void FreeAll();
+void form_list();
+LEL *add_elem(LEL *last);
+void print_list();
+void free_all();
 long char_to_int20(char c[]);
-void FilterList();
-void MoveAndSort();
-void PrintLooped();
+void filter_list();
+void move_and_sort();
+void print_looped();
 
 DLEL *looped_list = NULL;
 LEL *list = NULL;
 static int num = 1;
 
 int main() {
-  FormList();
-  FilterList();
-  PrintList();
-  MoveAndSort();
-  PrintLooped();
-  FreeAll();
+  form_list();
+  filter_list();
+  print_list();
+  move_and_sort();
+  print_looped();
+  free_all();
   return 0;
 }
 
-LEL *AddElem(LEL *last) {
+LEL *add_elem(LEL *last) {
   LEL *pel;
 
   pel = malloc(sizeof(LEL));
@@ -73,16 +73,16 @@ LEL *AddElem(LEL *last) {
   return pel;
 }
 
-void FormList() {
+void form_list() {
   LEL *list_end = NULL;
   printf("Вхідні дані\n");
 
   do {
-    list_end = AddElem(list_end);
+    list_end = add_elem(list_end);
   } while (list_end != NULL);
 }
 
-void FilterList() {
+void filter_list() {
   LEL *current = list;
   LEL *prev = NULL;
 
@@ -105,7 +105,7 @@ void FilterList() {
   }
 }
 
-void PrintList() {
+void print_list() {
   LEL *pel = list;
   int while_num = 1;
   printf("Вихідні дані\n");
@@ -146,7 +146,7 @@ long char_to_int20(char c[]) {
   return result;
 }
 
-void MoveAndSort() {
+void move_and_sort() {
   LEL *current = list;
   while (current != NULL) {
     long val = char_to_int20(current->inform.base_20);
@@ -185,7 +185,7 @@ void MoveAndSort() {
   list = NULL;
 }
 
-void PrintLooped() {
+void print_looped() {
   if (looped_list == NULL)
     return;
 
@@ -202,15 +202,15 @@ void PrintLooped() {
   printf("\nВідсортований двозв'язний (з більшого в менший):\n");
   temp = looped_list->prev;
   do {
+    i--;
     printf("#%d: %s (В десятковій - %ld)\n", i, temp->base_20,
            temp->decimal_val);
     temp = temp->prev;
-    i++;
   } while (temp != looped_list->prev);
   printf("\n");
 }
 
-void FreeAll() {
+void free_all() {
   if (looped_list == NULL)
     return;
   DLEL *current = looped_list;

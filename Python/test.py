@@ -1,73 +1,79 @@
-class UAString:
-	ALLOWED_CHARS = "йцукенгшщзхїєждлорпавіфячсмитьбюґ ,.'"
+class Weather:
+	def __init__(self, city, temperature):
+		self.city = city
+		self.temperature = temperature
 
-	def __init__(self, text=""):
-		self.text = ""
-		self.length = 0
-		if text:
-			self.set_text(text)
+	def get_info(self):
+		return f"Місто - {self.city:8} | Температура - {self.temperature:5} "
 
-	def is_ukrainian(self, text):
-		if not text:
-			return False
-		lower_text = text.lower()
-		for char in lower_text:
-			if char not in self.ALLOWED_CHARS:
-				return False
-		return True
 
-	def set_text(self, text):
-		if self.is_ukrainian(text):
-			self.text = text
-			self.length = len(text)
+class Rains(Weather):
+	def __init__(self, city, temperature, rains):
+		super().__init__(city, temperature)
+		self.rains = rains
+
+	def get_info(self):
+		if self.rains:
+			is_raining = " Дощить"
 		else:
-			print(f"Текст: {text} містить неукраїнські символи")
+			is_raining = " Не дощить"
+		return super().get_info() + f"| Чи дощить - {is_raining}"
 
-	def input_string(self):
-		while True:
-			user_input = input("Введіть рядок: ")
-			if self.is_ukrainian(user_input):
-				self.set_text(user_input)
-				break
-			print("Некоректне Введення. Спробуйте знову")
 
-	def __str__(self):
-		return f"Рядок: {self.text} | Довжина {self.length}"
+class Snows(Weather):
+	def __init__(self, city, temperature, snows):
+		super().__init__(city, temperature)
+		self.snows = snows
 
-	def __lt__(self, other):
-		return self.text.casefold() < other.text.casefold()
+	def get_info(self):
+		if self.snows:
+			is_snowing = " Сніжить"  
+		else:
+	 		is_snowing = " Не падає сніг"
+		return super().get_info() + f"| Чи падає сніг - {is_snowing}"
 
-	def __mul__(self, other):
-		sub = other.text if isinstance(other, UAString) else str(other)
-		return sub.casefold() in self.text.casefold()
 
-if __name__ == "__main__":
-	print("Створення та введення даних")
-	strings_array = [
-		UAString("Київ"),
-		UAString("Львів"),
-		UAString("Абетка"),
-		UAString("Test"),
-		UAString()
-	]
+weather_in_citys = [
+    Rains("Львів", 12, True),
+    Rains("Одеса", 18, False),
+    Rains("Городок", 40, True),
+    Snows("Київ", -2, True),
+    Snows("Харків", -5, False),
+    Snows("Комарно", -30, True)
+]
 
-	strings_array[-1].input_string()
+total_temperature = 0
+for day in weather_in_citys:
+	total_temperature += day.temperature
 
-	print("Сортування за абеткою")
-	strings_array.sort()
-	for s in strings_array:
-		if s.text:
-			print(s)
 
-	print("Перевірка входжень підрядків")
-	found_any = False
-	for i in range(len(strings_array)):
-		if not strings_array[i].text:
-			continue
-		for j in range(len(strings_array)):
-			if i != j:
-				if strings_array[j] * strings_array[i]:
-					print(f"Знайдено: {strings_array[i].text} входить у {strings_array[j].text}")
-					found_any = True
-	if not found_any:
-		print("Не знайдено входження")
+average_temperature = total_temperature / len(weather_in_citys)
+
+
+bad_weather_days = 0
+for day in weather_in_citys:
+	if isinstance(day, Rains) and day.rains:
+		bad_weather_days += 1
+	elif isinstance(day, Snows) and day.snows:
+		bad_weather_days += 1
+
+
+sorted_days = []
+for day in weather_in_citys:
+	sorted_days.append([day.temperature, day.city])
+
+
+sorted_days.sort()
+
+
+for day in weather_in_citys:
+	print(day.get_info())
+
+
+print(f"Середня температура - {average_temperature}")
+print(f"Кількість днів з опадами - {bad_weather_days}")
+
+
+print("Відсортовані міста за температурою:")
+for day in sorted_days:
+	print(f"{day[1]:8} | {day[0]}")

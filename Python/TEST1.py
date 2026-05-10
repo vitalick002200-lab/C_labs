@@ -1,33 +1,38 @@
-class Products:
-	def __init__(self, name, prices, quantity):
-		if len(name) == 0:
-			name = input("Ім'я має існувати\nПовторно введіть ім'я - ")
-		elif any(x < 0 for x in prices):
-			for x in prices:
-				x = int(input("Ціна повина бути додатньою\nПовторно введіть ціни - "))
-				prices = x
-		elif quantity < 0:
-			quantity = int(input("Кількість має бути додатньою\nПовторно введіть Кількість - "))
-
+class Purchase:
+	def __init__(self, name):
 		self.name = name
-		self.prices = prices
-		self.quantity = quantity
 
-	def total_value(self):
-		return sum(self.prices) * self.quantity
 
-	def __lt__(self, other):
-		return self.total_value() < other.total_value()
+class Clothing(Purchase):
+	def __init__(self, name, price, size):
+		super().__init__(name)
+		self.price = price
+		self.size = size
 
-	def __str__(self):
-		return f"Назва {self.name}, Ціни - {self.prices}, Кількість - {self.quantity}"
 
-	def min_price(self):
-		return min(self.prices)
+class Shoes(Purchase):
+	def __init__(self, name, price, num_size):
+		super().__init__(name)
+		self.price = price
+		self.num_size = num_size
 
-product_list = [Products("тест", [300, 5], 10), Products("тест2", [-1], 3)]
 
-product_list.sort()
+purchases = [
+	Clothing("test", 20, "M"),
+	Shoes("test", 15, 39),
+	Clothing("test1", 50, "XLL"),
+	Shoes("test1", 100, 40)
+]
 
-for product in product_list:
-	print(product)
+total = {}
+
+for client in purchases:
+	if client.name in total:
+		total[client.name] += client.price
+	else:
+		total[client.name] = client.price
+
+sorted_total = sorted(total.items(), reverse = True)
+
+for name, total in sorted_total:
+	print (f"Name - {name} | Total price - {total}")
